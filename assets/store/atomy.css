@@ -1,7 +1,0 @@
-/* Atomy photos are product shots on white, so show the whole product instead of cropping it. */
-.p-art{background:#fff}
-.p-art img{object-fit:contain}
-.st-pop-card{background:#fff}
-.st-pop-card img{object-fit:contain;object-position:50% 35%}
-.pd-media{background:#fff}
-.pd-media img{object-fit:contain !important}
