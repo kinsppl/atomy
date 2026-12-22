@@ -437,4 +437,17 @@ window.addEventListener('resize',syncNavGlass);if(typeof ResizeObserver!=='undef
 $('compareMode').onclick=()=>{let active=$('wipe').hidden;$('wipe').hidden=!active;$('compareRange').hidden=!active;$('comparison').classList.toggle('wiping',active);$('compareMode').textContent=t(active?'sideBySide':'compare');$('compareMode').setAttribute('aria-pressed',String(active));};
 $('compareRange').oninput=()=>{let v=+$('compareRange').value;$('beforeLayer').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('wipeLine').style.left=v+'%';};
 $('skinLink').onclick=()=>{category='beauty';render();};
+
+// GATE checkout handoff: no third-party API or credentials.
+const gateCheckoutConfig={registrationUrl:"",loginUrl:"https://ca.atomy.com/login"};
+function checkoutPanel(){
+ const en=lang==='en', items=Object.entries(cart).filter(([i,q])=>products[i]&&q>0);
+ if(!items.length)return '';
+ const reg=gateCheckoutConfig.registrationUrl;
+ return '<section class="gate-checkout-panel"><h3>'+ (en?'Complete your purchase at Atomy':'애터미에서 구매 완료')+'</h3><p>'+ (en?'Your bag stays here. Open Atomy in a new tab and return here to access each item.':'장바구니는 여기에 저장됩니다. 새 탭에서 애터미를 열고 각 상품을 확인하세요.')+'</p><p>'+(reg?'<a href="'+reg+'" target="_blank" rel="noopener">'+(en?'Register with Kate':'케이트를 통해 가입')+'</a>':(en?'Kate’s registration link is not available yet.':'케이트의 가입 링크는 아직 준비되지 않았습니다.'))+'</p><p><a href="'+gateCheckoutConfig.loginUrl+'" target="_blank" rel="noopener">'+(en?'Sign in to Atomy':'애터미 로그인')+'</a></p><ol>'+items.map(([i,q])=>'<li><a href="'+url(products[i])+'" target="_blank" rel="noopener">'+name(products[i])+'</a> × '+q+'</li>').join('')+'</ol><button type="button" class="h-11 px-2 text-[15px] font-semibold hover:underline" data-copy-gate-list>'+(en?'Copy shopping list':'쇼핑 목록 복사')+'</button><p role="status" data-gate-copy-status></p></section>';
+}
+const originalPageBag=renderPageBag,originalDrawer=renderDrawer;
+renderPageBag=function(){originalPageBag();$('pageBag').insertAdjacentHTML('beforeend',checkoutPanel());};
+renderDrawer=function(){originalDrawer();if(mode==='bag')$('drawerBody').insertAdjacentHTML('beforeend',checkoutPanel());};
+document.addEventListener('click',async e=>{const btn=e.target.closest('[data-copy-gate-list]');if(!btn)return;const status=btn.parentElement.querySelector('[data-gate-copy-status]');const list=Object.entries(cart).filter(([i,q])=>products[i]&&q>0).map(([i,q])=>name(products[i])+' × '+q+' | '+url(products[i])).join('\n');try{await navigator.clipboard.writeText(list);status.textContent=lang==='en'?'Shopping list copied.':'쇼핑 목록이 복사되었습니다.';}catch{const area=document.createElement('textarea');area.value=list;area.readOnly=true;status.replaceChildren(area);area.focus();area.select();}});
 render();route();document.documentElement.classList.add('gate-ready');</script></body></html>
