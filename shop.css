@@ -6,8 +6,6 @@ header{top:max(16px,env(safe-area-inset-top))}footer{bottom:max(18px,env(safe-ar
 .info{position:absolute;bottom:calc(108px + env(safe-area-inset-bottom));align-items:end}
 /* The logo pill and the language button: the light glass from kins-switcher.css, at the same place as on the other Kins sites. */
 header{left:16px;right:16px}#language{font-size:13px;font-weight:600}
-.ks-pill img{height:19px;position:relative;top:2px}
-@media(min-width:768px){.ks-pill img{height:21px;top:2.2px}}
 button,a{cursor:pointer}#saved,.save{font-size:26px}
 h1{font-size:clamp(28px,4.2vh,44px);font-weight:700;line-height:1.12;letter-spacing:-1px;margin:8px 0 20px}
 small{font-size:13px}dialog{color:#102745;background:#f6f7fa}section{padding:10px 22px 28px}
