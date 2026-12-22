@@ -19,3 +19,21 @@ p{margin:12px 0;line-height:1.55}
 form{display:flex;position:sticky;bottom:0;background:#f6f7fa;align-items:center;gap:8px}input{min-width:0}form button{background:#112545;color:white;border-radius:50%;flex:0 0 44px;height:44px}
 .cover{width:100%;height:25dvh;object-fit:cover;border-radius:18px}
 @media(min-width:750px){main{width: min(78vh,100%);margin:auto}header,footer{width:min(70vh,90%);margin:auto}}
+
+/* Chat: bubbles, inline product cards, comparison and buy handoff */
+.c-log{display:flex;flex-direction:column;gap:6px}
+.c-me{align-self:flex-end;max-width:80%;background:#112545;color:#fff;border-radius:20px 20px 6px 20px;padding:10px 14px;margin:6px 0}
+.c-bot{align-self:stretch}.c-bot>p{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.c-dot{flex:0 0 26px;height:26px;border-radius:50%;background:#ef4444;color:#fff;display:grid;place-items:center;font-size:14px}
+.c-cards{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.c-card{flex:0 0 132px;background:#fff;border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.c-card b{font-size:13px;line-height:1.3;min-height:34px}
+.c-pic{padding:0;border:0;background:none}.c-pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.c-card span{display:flex;gap:6px;align-items:center}
+.c-heart{width:34px;height:34px;border-radius:50%;background:#eef1f6;font-size:17px;color:#102745}
+.c-more{flex:1;height:34px;border-radius:17px;background:#eef1f6;color:#102745;font-size:13px}
+.c-cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;font-size:13px;margin:6px 0}
+.c-cmp th,.c-cmp td{padding:9px 10px;text-align:left;border-bottom:1px solid #eef1f6;vertical-align:top}
+.c-cmp tr:last-child td{border-bottom:0}.c-cmp td:first-child{color:#5b6b85;width:26%}
+.c-buy{background:#fff;border-radius:18px;padding:4px 14px 12px;margin:6px 0}.c-buy .primary{text-decoration:none}
+.c-note{display:block;color:#5b6b85;margin:10px 0 4px}

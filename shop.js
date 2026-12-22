@@ -30,38 +30,73 @@ function panel(name,html){body.innerHTML='<h2>'+name+'</h2>'+html;modal.ariaLabe
 const rows=ids=>ids.map(i=>`<button class="row" onclick="go(${i})"><img src="media/${i}.jpg" alt=""><span><b>${title(i)}</b><br><small>${desc(i)}</small></span></button>`).join('')
 function library(){panel(L('저장한 제품','Saved'),rows(favorites)||L('♡를 눌러 제품을 저장하세요.','Tap ♡ to save products.'))}
 function details(i){
- panel(title(i),`<img class="cover" src="media/${i}.jpg" alt=""><p>${desc(i)}</p><button class="chip" onclick="chat()">${L('제품 질문','Ask about this')}</button><button class="chip" onclick="shareItem(${i},this)">${L('공유','Share')}</button><button class="primary" onclick="buy(${i})">${L('구매하기','Buy')} ↗</button><small>${L('예시 상품 및 사진','Illustrative product and photo')}</small>`)
+ panel(title(i),`<img class="cover" src="media/${i}.jpg" alt=""><p>${desc(i)}</p><button class="chip" onclick="focus=${i};log=[];chat()">${L('제품 질문','Ask about this')}</button><button class="chip" onclick="shareItem(${i},this)">${L('공유','Share')}</button><button class="primary" onclick="buy(${i})">${L('구매하기','Buy')} ↗</button><small>${L('예시 상품 및 사진','Illustrative product and photo')}</small>`)
 }
 async function shareItem(i,b){let url=location.href.split('#')[0]+'#'+i;try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);b.textContent=L('복사됨','Copied')}}catch(e){if(e.name!=='AbortError')prompt('URL',url)}}
 function buy(i){
  panel(title(i),`<p>${L('Amazon.ca에서 비슷한 상품을 검색합니다. 가격과 재고를 확인하고 Amazon에서 결제하세요.','Browse matching items on Amazon.ca. Check prices and availability and complete checkout there.')}</p><small>${L('미리보기 링크입니다. 제휴 수수료가 발생하지 않습니다.','Preview link. No affiliate commission is earned.')}</small><a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.amazon.ca/s?k=${encodeURIComponent(data[i][1])}">${L('Amazon.ca에서 검색','Search Amazon.ca')} ↗</a><button class="chip" onclick="details(${i})">← ${L('제품 정보','Details')}</button>`)
 }
-function query(q){
- const i=current(), s=q.toLowerCase().trim()
- if(!s)return
- if(/saved|저장|찜/.test(s))return library()
- if(/buy|구매/.test(s))return buy(i)
- let ids=data.flatMap((p,j)=>[...p[0].split(' '),...p[1].toLowerCase().split(' '),...p[4].split(' ')].some(x=>s.includes(x))?[j]:[])
- if(/similar|compare|비교|비슷/.test(s)){
- if(ids.length<2)ids=[...new Set([i,...ids,...data.map((_,j)=>j).filter(j=>data[j][4].split(' ')[0]===data[i][4].split(' ')[0])])]
- if(ids.length===1)ids=[]
- }
- if(/gift|선물/.test(s))ids=[3,6,8]
- if(/all products|전체/.test(s))ids=data.map((_,j)=>j)
- if(/details|설명/.test(s)&&!ids.length)ids=[i]
- const safe=document.createElement('span');safe.textContent=q
- turns.push([safe.innerHTML,ids]);turns=turns.slice(-10);chat(true)
+// Product facts used by the chat. Illustrative, like the photos.
+// [type ko, type en, best for ko, best for en, fits in a pocket, travel friendly]
+const facts=[
+['헤드폰','Headphones','책상, 집','Desk, home',0,0],
+['이어폰','Earbuds','출퇴근, 운동','Commute, workouts',1,1],
+['헤드폰','Headphones','홈 스튜디오','Home studio',0,0],
+['시계','Watch','매일','Every day',1,1],
+['카메라','Camera','여행, 촬영','Travel, shoots',0,1],
+['운동화','Shoes','달리기','Running',0,1],
+['컵','Cups','집 커피','Coffee at home',0,0],
+['키보드','Keyboard','책상','Desk',0,1],
+['카메라','Camera','파티, 친구','Parties, friends',0,1],
+['가방','Bag','매일, 여행','Every day, travel',0,1]]
+// Chat state: what the customer is talking about, the last cards shown, and the messages.
+let focus=null, shown=[], list=[], log=[]
+const esc=t=>{const x=document.createElement('span');x.textContent=t;return x.innerHTML}
+const ORD=[[/\b(first|1st)\b|첫\s*번째|첫번째|1번/,0],[/\b(second|2nd)\b|두\s*번째|두번째|2번/,1],[/\b(third|3rd)\b|세\s*번째|세번째|3번/,2],[/\b(fourth|4th)\b|네\s*번째|4번/,3],[/\b(last)\b|마지막/,-1]]
+function pick(s){for(const [r,n] of ORD)if(r.test(s)){const l=list;if(!l.length)return null;return n<0?l[l.length-1]:l[n]??null}return null}
+function words(s){return data.flatMap((p,j)=>[...p[0].split(' '),...p[1].toLowerCase().split(' '),...p[4].split(' ')].filter(x=>x.length>1).some(x=>s.includes(x.toLowerCase()))?[j]:[])}
+function say(text,extra={}){log.push({who:'bot',text,...extra});if(extra.cards){shown=extra.cards;if(extra.cards.length>1)list=extra.cards}}
+function answer(s){
+ const it=pick(s), cmp=/compare|vs|비교/.test(s)
+ if(it!==null&&!(cmp&&focus!==null&&it!==focus))focus=it
+ const f=focus??current(), name=title(f)
+ if(/(show|see|view|open|보여|볼래|보자)/.test(s)&&/(saved|저장한|찜한)/.test(s)||/^(saved|저장한 제품)$/.test(s)){
+  return favorites.length?say(L('저장한 제품이에요.','Here are your saved items.'),{cards:favorites}):say(L('아직 저장한 제품이 없어요. "저장해 줘"라고 말해 보세요.','Nothing saved yet. Say "save it" on any item.'))}
+ if(/\b(save|keep|like)\b|저장|찜/.test(s)){
+  if(!favorites.includes(f)){favorites=[...favorites,f];localStorage.kinSaved=JSON.stringify(favorites);paintSoft()}
+  return say(L('저장했어요: '+name,'Saved '+name+'.'),{cards:[f]})}
+ if(/\b(buy|purchase|order|get it)\b|구매|살래|사고 싶|주문/.test(s)){focus=f;return say(L('Amazon.ca에서 구매할 수 있어요: '+name,'You can finish buying '+name+' on Amazon.ca.'),{buy:f})}
+ if(cmp){
+  // Compare the item in focus with the one the customer names ("the first one"), or with another card shown.
+  let other=it!==null&&it!==f?it:(shown.find(x=>x!==f)??list.find(x=>x!==f)??null)
+  if(other===null){const same=data.map((_,j)=>j).filter(j=>j!==f&&facts[j][1]===facts[f][1]);other=same[0]??null}
+  if(other===null)return say(L('비교할 제품을 하나 더 골라 주세요.','Pick one more item to compare with.'),{cards:data.map((_,j)=>j).filter(j=>j!==f).slice(0,3),chips:[L('전체 제품','All products')]})
+  return say(L(title(f)+' 대 '+title(other),'Here is '+title(f)+' next to '+title(other)+'.'),{compare:[f,other],cards:[f,other]})}
+ if(/pocket|portable|commut|carry|travel|주머니|휴대|출퇴근|여행|가볍/.test(s)){
+  const pocket=/pocket|주머니/.test(s), ids=data.map((_,j)=>j).filter(j=>pocket?facts[j][4]:facts[j][5])
+  return say(pocket?L('주머니에 들어가는 제품이에요.','These fit in a pocket.'):L('들고 다니기 좋은 제품이에요.','These are easy to carry.'),{cards:ids,chips:[L('두 번째 거 보여줘','Show me the second one'),L('첫 번째랑 비교해 줘','Compare with the first one')]})}
+ if(/gift|present|선물/.test(s))return say(L('선물로 좋은 제품이에요.','Good gift ideas.'),{cards:[3,6,8],chips:[L('두 번째 거 보여줘','Show me the second one')]})
+ if(/all|everything|전체|다 보여/.test(s))return say(L('전체 제품이에요.','All products.'),{cards:data.map((_,j)=>j)})
+ if(it!==null)return say(desc(f),{cards:[f],chips:[L('저장해 줘','Save it'),L('구매하고 싶어','I want to buy it'),L('비교해 줘','Compare it')]})
+ if(/(this|it|이거|이 제품|이건)/.test(s)&&/(good|fit|work|어때|괜찮|좋아)/.test(s))return say(desc(f)+' '+L('추천 용도: ','Best for: ')+facts[f][2+en]+'.',{cards:[f],chips:[L('비슷한 제품 비교','Compare similar'),L('저장해 줘','Save it')]})
+ const ids=words(s)
+ if(ids.length)return say(ids.length>1?L(ids.length+'개 찾았어요.','Found '+ids.length+'.'):desc(ids[0]),{cards:ids,chips:ids.length>1?[L('두 번째 거 보여줘','Show me the second one'),L('비교해 줘','Compare them')]:[L('저장해 줘','Save it')]})
+ return say(L('아직 그 질문에는 답할 수 없어요. 제품 이름, "주머니에 들어가는 거", "두 번째 거", "저장해 줘", "비교해 줘"처럼 말해 보세요.','I can\'t answer that one yet. Try a product name, "fits in my pocket", "the second one", "save it" or "compare".'),{chips:[L('전체 제품','All products'),L('선물 추천','Gift ideas')]})
 }
+function query(q){const s=q.toLowerCase().trim();if(!s)return;log.push({who:'me',text:q});answer(s);log=log.slice(-30);chat(true)}
+function paintSoft(){const pos=feed.scrollTop;paint();feed.scrollTop=pos}
+const card=i=>`<div class="c-card"><button class="c-pic" onclick="focus=${i};go(${i})"><img src="media/${i}.jpg" alt=""></button><b>${title(i)}</b><span><button class="c-heart" aria-label="${L('저장','Save')}" aria-pressed="${favorites.includes(i)}" onclick="save(${i});chat()">${favorites.includes(i)?'♥':'♡'}</button><button class="c-more" onclick="focus=${i};details(${i})">${L('자세히','Details')}</button></span></div>`
+const table=([a,b])=>`<table class="c-cmp"><tr><th></th><th>${title(a)}</th><th>${title(b)}</th></tr>`+[[L('종류','Type'),x=>facts[x][en]],[L('추천 용도','Best for'),x=>facts[x][2+en]],[L('주머니','Pocket'),x=>facts[x][4]?L('들어가요','Fits'):L('안 들어가요','No')],[L('여행','Travel'),x=>facts[x][5]?L('좋아요','Good'):L('집용','Home')]].map(([k,fn])=>`<tr><td>${k}</td><td>${fn(a)}</td><td>${fn(b)}</td></tr>`).join('')+'</table>'
+const handoff=i=>`<div class="c-buy"><p>${L('가격과 재고는 Amazon.ca에서 확인하고 결제해요. 미리보기 링크라 제휴 수수료는 없어요.','Check the price and stock, then pay on Amazon.ca. Preview link: no affiliate commission.')}</p><a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.amazon.ca/s?k=${encodeURIComponent(data[i][1])}">${L('Amazon.ca에서 계속','Continue on Amazon.ca')} ↗</a></div>`
 function chat(end=false){
- panel(title(current()),`<small>${L('목록에서 검색합니다. 대화는 이 페이지에서만 유지되며 저장한 제품은 이 기기에 남습니다.','Catalog search. Chat clears on reload. Saved items stay on this device.')}</small>`+
- turns.map(([q,ids])=>'<p><b>'+q+'</b></p>'+(rows(ids)||L('일치하는 제품이 없어요. 다른 검색어를 입력해 주세요.','No match. Try a product name or category.'))).join('')+
- [L('비슷한 제품 비교','Compare similar'),L('선물 추천','Gift ideas'),L('전체 제품','All products'),L('저장한 제품','Saved')].map(x=>'<button class="chip" onclick="query(this.textContent)">'+x+'</button>').join('')+
- `<form><input placeholder="${L('예: 카메라','Try cameras')}" maxlength="100" required><button aria-label="${L('보내기','Send')}">↑</button></form>`)
+ const f=focus??current()
+ if(!log.length)log.push({who:'bot',text:L('이 제품에 대해 물어보세요: '+title(f),'Ask anything about '+title(f)+'.'),cards:[f],chips:[L('출퇴근에 괜찮아?','Is this good for my commute?'),L('주머니에 들어가는 거','Which one fits in my pocket?'),L('선물 추천','Gift ideas'),L('저장한 제품 보여줘','Show my saved items')]})
+ panel('Kinshop',`<div class="c-log">`+log.map(m=>m.who==='me'?`<p class="c-me">${esc(m.text)}</p>`:`<div class="c-bot"><p><span class="c-dot">✳</span>${esc(m.text)}</p>${m.compare?table(m.compare):''}${m.cards&&m.cards.length?'<div class="c-cards">'+m.cards.map(card).join('')+'</div>':''}${m.buy!==undefined?handoff(m.buy):''}${(m.chips||[]).map(x=>'<button class="chip" onclick="query(this.textContent)">'+esc(x)+'</button>').join('')}</div>`).join('')+`</div><small class="c-note">${L('예시 상품이에요. 대화는 새로고침하면 지워지고, 저장한 제품은 이 기기에 남아요.','Illustrative items. Chat clears on reload; saved items stay on this device.')}</small><form><input placeholder="${L('무엇이든 물어보세요','Ask anything')}" maxlength="100" required><button aria-label="${L('보내기','Send')}">↑</button></form>`)
  $('form').onsubmit=e=>{e.preventDefault();query($('input').value)}
- if(end)body.querySelector('p:last-of-type').scrollIntoView()
+ if(end){const last=body.querySelector('.c-log').lastElementChild;last&&last.scrollIntoView({block:'start'})}
 }
-$('#ask').onclick=()=>chat()
-$('#language').onclick=()=>{en=1-en;paint()}
+$('#ask').onclick=()=>{if(focus!==current()){focus=current();log=[]}chat()}
+$('#language').onclick=()=>{en=1-en;log=[];paint()}
 $('#close').onclick=()=>modal.close()
 $('#saved').onclick=library
 $('#brand').onclick=()=>go(0)
