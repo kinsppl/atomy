@@ -4,7 +4,8 @@ article{height:100%;scroll-snap-align:start;position:relative;background:linear-
 header,footer,.info{display:flex;align-items:center;gap:10px;position:fixed;left:5%;right:5%;justify-content:space-between}
 header{top:max(20px,env(safe-area-inset-top))}footer{bottom:max(18px,env(safe-area-inset-bottom))}
 .info{position:absolute;bottom:calc(108px + env(safe-area-inset-bottom));align-items:end}
-#brand{font:bold 34px Georgia,serif;color:#102745;letter-spacing:-2px;background:white;border-radius:40px;padding:3px 17px 7px}
+#brand{background:white;border-radius:40px;padding:6px 15px}
+#brand img{width:min(41vw,150px);height:auto;display:block}
 button,a{cursor:pointer}#saved,.save{font-size:26px}
 h1{font-size:clamp(28px,4.2vh,44px);font-weight:700;line-height:1.12;letter-spacing:-1px;margin:8px 0 20px}
 small{font-size:13px}dialog{color:#102745;background:#f6f7fa}section{padding:10px 22px 28px}
