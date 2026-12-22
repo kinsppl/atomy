@@ -12,12 +12,14 @@ const data=[
 ['데일리 백팩','Everyday backpack','앞주머니에 자주 쓰는 물건을 넣어 보세요.','A front pocket keeps small essentials handy.','bag 가방 여행 travel']
 ]
 const $=s=>document.querySelector(s), feed=$('main'), modal=$('dialog'), body=$('section')
-let en=0, favorites=JSON.parse(localStorage.kinSaved||'[]'), turns=[]
+let en=1, // English first; the round button switches to Korean
+     favorites=JSON.parse(localStorage.kinSaved||'[]'), turns=[]
 const L=(k,e)=>en?e:k, title=i=>data[i][en], desc=i=>data[i][2+en], current=()=>Math.min(9,Math.max(0,Math.round(feed.scrollTop/feed.clientHeight)))
 function paint(){
  const pos=current()
  document.documentElement.lang=L('ko','en')
- $('#language').textContent=L('EN','한국어')
+ $('#language').textContent=L('EN','KO')
+ $('#language').ariaLabel=L('View in English','한국어로 보기')
  $('#hint').textContent=L('어떤 제품을 찾으세요?','Ask Kinshop')
  $('#saved').ariaLabel=L('저장한 제품','Saved items')
  $('#saved').innerHTML='<svg width=22 height=22 viewBox="0 0 24 24" stroke=currentColor stroke-width=1.7 fill=none><path d="M5 3H19V21L12 16L5 21Z"/></svg>'
