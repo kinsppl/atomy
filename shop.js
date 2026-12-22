@@ -12,7 +12,7 @@ const data=[
 ['데일리 백팩','Everyday backpack','앞주머니에 자주 쓰는 물건을 넣어 보세요.','A front pocket keeps small essentials handy.','bag 가방 여행 travel']
 ]
 const $=s=>document.querySelector(s), feed=$('main'), modal=$('dialog'), body=$('section')
-let en=0, favorites=JSON.parse(localStorage.kinSaved||'[]'), turns=[]
+let en=1, favorites=JSON.parse(localStorage.kinSaved||'[]'), turns=[]
 const L=(k,e)=>en?e:k, title=i=>data[i][en], desc=i=>data[i][2+en], current=()=>Math.min(9,Math.max(0,Math.round(feed.scrollTop/feed.clientHeight)))
 function paint(){
  const pos=current()
