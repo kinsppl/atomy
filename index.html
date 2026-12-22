@@ -535,17 +535,21 @@ summary{cursor:pointer;font-weight:600}
 @media(max-width:680px){.product-layout .p-art{width:min(41vw,175px)}.product-layout{padding:16px}.product-layout .price{margin-top:8px}#productPage .product-copy{margin:10px 0}#footLinks{gap:12px}}
 </style>
 <style>.channels a{display:block;text-decoration:none;padding:14px 16px;background:#f1f5fb;border-radius:16px;font-size:16px;font-weight:600;color:#152d55;margin:10px 0}.channels small{display:block;font-weight:450;margin-bottom:3px;color:#495875;font-size:13px}.channels a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #366dbe;outline-offset:2px}</style><style>
-#overlay .shop-sheet{height:95dvh;max-height:95dvh;width:min(100%,560px);padding:0;display:flex;flex-direction:column;overflow:hidden}
-.shop-sheet .drawer-top{padding:10px 16px 0;margin:0}
-.shop-sheet #drawerTitle{font-size:19px}
-.shop-sheet #drawerBody{display:flex;flex-direction:column;min-height:0;flex:1}
-.shop-tools{padding:0 16px 10px;display:grid;gap:4px;font-size:14px}
-.shop-tools a{color:#275697;text-decoration:underline}
-.shop-tools small{color:#546179;font-size:12px}
-#officialFrame{flex:1 1 0;min-height:0;width:100%;border:0;background:white}
-.demo-actions{display:flex;align-items:center;gap:6px;border-top:1px solid #dddfea;background:white;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
-#drawerBody .demo-actions button{margin:0;padding:10px 5px;font-size:14px}
-#drawerBody .demo-actions .light{width:38%}
+#overlay .shop-sheet{height:100%;max-height:none;width:100%;max-width:none;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.shop-sheet .drawer-top{height:52px;padding:4px 10px 4px 15px;margin:0;gap:4px}
+.shop-sheet #drawerTitle{font-size:17px;letter-spacing:-.025em}
+#overlay .shop-sheet #close{display:grid;place-items:center;padding:0;justify-content:center;width:44px;height:44px}
+.shop-sheet #drawerBody{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.shop-tools{position:absolute;right:calc(64px + env(safe-area-inset-right));top:env(safe-area-inset-top);height:52px;display:flex;align-items:center}
+.shop-tools a{color:#275697;font-size:13px;font-weight:600;display:flex;align-items:center;min-height:44px}
+#officialFrame{flex:1 1 0;min-height:0;width:100%;border:0;background:white;display:block}
+.demo-actions{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid #dddfea;background:white;padding:5px 12px}
+#drawerBody .demo-actions button{margin:0;padding:6px 10px;font-size:14px;min-height:44px;width:auto;flex:1;max-width:270px;border-radius:12px}
+#drawerBody .demo-actions .light{flex:.7;max-width:150px}
+@media(min-width:780px){
+.shop-sheet .demo-actions{position:absolute;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);border:0;padding:4px 0;width:340px}
+}
+@media(max-width:359px){.shop-sheet #drawerTitle{font-size:14px}.shop-tools a{font-size:12px}#drawerBody .demo-actions button{font-size:13px;padding:5px}}
 .order-row,.stepper{display:flex;align-items:center;justify-content:space-between}
 .order-row{border-bottom:1px solid #e5e8f1;padding:14px 0}
 .stepper{gap:12px;background:#eff3fc;border-radius:20px}
@@ -768,6 +772,12 @@ function renderPageBag(){
  const list=Object.keys(cart);
  $('pageBag').innerHTML=(list.length?list.map(i=>`<div class="line"><button class="saved-item" data-detail="${i}"><img src="${products[i][7]}" alt="">${name(products[i])} · ${money(products[i][3])}</button><button data-add="${i}">${t('remove')}</button></div>`).join('')+`<p class="total">${label('예상 회원가 합계','Estimated member total')} · CAD ${money(list.reduce((sum,i)=>sum+products[i][3],0))}</p>`:`<p>${t('bagEmpty')}</p>`)+`<p class="muted">${label('이 기기에만 저장됩니다. 애터미 장바구니로 전송되지 않습니다.','Saved on this device only. Items do not transfer to Atomy.')}</p><a href="#shop">${t('discover')} →</a>`;
 }
+const narrowShop=matchMedia('(max-width:1279px)');
+function storeSource(p){return narrowShop.matches?'https://m-ca.atomy.com/product/'+p[5]:url(p)}
+narrowShop.addEventListener('change',()=>{
+ const frame=$('officialFrame');
+ if(frame&&products[detail])frame.src=storeSource(products[detail]);
+});
 function renderDrawer(){
  panel.closest('.drawer').classList.toggle('shop-sheet',mode==='product');
  const p=products[detail],L=label;
@@ -801,10 +811,9 @@ function renderDrawer(){
   break;
  case 'product':
   title='Atomy Canada';
-  content=`<div class="shop-tools"><a href="${url(p)}" target="_blank" rel="noopener noreferrer">ca.atomy.com/product/${p[5]} ↗</a>
-  <small>${L('실제 공식몰 · 로그인과 결제는 새 창에서 진행하세요.','Live store · Open the link above for sign-in and payment.')}</small></div>
-  <iframe id="officialFrame" title="${L('애터미 캐나다 공식몰','Official Atomy Canada store')}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" src="${url(p)}"></iframe>
-  <div class="demo-actions">${action('checkout',L('모의 구매 체험 →','Try demo checkout →'))}${action('contact',L('케이트에게 문의','Ask Kate'),true)}</div>`;
+  content=`<div class="shop-tools"><a href="${url(p)}" target="_blank" rel="noopener noreferrer">${L('로그인·결제는 새 창에서','Sign in / pay')} ↗</a></div>
+  <iframe id="officialFrame" title="${L('애터미 캐나다 공식몰','Official Atomy Canada store')}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" src="${storeSource(p)}"></iframe>
+  <div class="demo-actions">${action('checkout',L('모의 구매 체험 →','Demo checkout →'))}${action('contact',L('케이트에게 문의','Ask Kate'),true)}</div>`;
   break;
  case 'checkout':
   title=L('주문 미리보기','Review demo order');
