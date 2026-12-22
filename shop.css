@@ -4,17 +4,15 @@ article{height:100%;scroll-snap-align:start;position:relative;background:linear-
 header,footer,.info{display:flex;align-items:center;gap:10px;position:fixed;left:5%;right:5%;justify-content:space-between}
 header{top:max(20px,env(safe-area-inset-top))}footer{bottom:max(18px,env(safe-area-inset-bottom))}
 .info{position:absolute;bottom:calc(108px + env(safe-area-inset-bottom));align-items:end}
-#brand{background:white;border-radius:40px;padding:6px 15px}
-#brand img{width:min(41vw,150px);height:auto;display:block}
 button,a{cursor:pointer}#saved,.save{font-size:26px}
 h1{font-size:clamp(28px,4.2vh,44px);font-weight:700;line-height:1.12;letter-spacing:-1px;margin:8px 0 20px}
 small{font-size:13px}dialog{color:#102745;background:#f6f7fa}section{padding:10px 22px 28px}
 #close{position:absolute;right:16px;top:16px;z-index:11;background:#e6eaf1;border-radius:50%;width:35px;height:35px;font-size:22px}
 h2{font-size:23px;font-weight:bold;padding-right:35px;margin:0 0 14px}
 p{margin:12px 0;line-height:1.55}
-.row,.primary,input,.chip{display:flex;align-items:center;background:white;gap:12px;border-radius:18px;padding:12px;width:100%;text-align:left;margin:8px 0}
+.row,.primary:not(.b),input,.chip{display:flex;align-items:center;background:white;gap:12px;border-radius:18px;padding:12px;width:100%;text-align:left;margin:8px 0}
 .row img{width:60px;height:60px;object-fit:cover;border-radius:12px}
-.primary{justify-content:center;background:#112545;color:white;border-radius:40px;padding:15px}
+.primary:not(.b){justify-content:center;background:#112545;color:white;border-radius:40px;padding:15px}
 .chip{display:inline-flex;width:auto;margin:4px 3px;padding:9px 13px;font-size:14px}
 form{display:flex;position:sticky;bottom:0;background:#f6f7fa;align-items:center;gap:8px}input{min-width:0}form button{background:#112545;color:white;border-radius:50%;flex:0 0 44px;height:44px}
 .cover{width:100%;height:25dvh;object-fit:cover;border-radius:18px}
@@ -37,3 +35,23 @@ form{display:flex;position:sticky;bottom:0;background:#f6f7fa;align-items:center
 .c-cmp tr:last-child td{border-bottom:0}.c-cmp td:first-child{color:#5b6b85;width:26%}
 .c-buy{background:#fff;border-radius:18px;padding:4px 14px 12px;margin:6px 0}.c-buy .primary{text-decoration:none}
 .c-note{display:block;color:#5b6b85;margin:10px 0 4px}
+
+/* The Kins menu, from Kinsmusic: dark glass pill (glass.ts), dark glass sheet (.kp-glass-sheet), white names, black Close */
+#brand{height:44px;padding:0 10px 0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:9999px;border-width:1px;border-style:solid;cursor:pointer;flex:none}
+#brand img{height:21px;width:auto;display:block;position:relative;top:2.2px}
+#brand svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:349px){#brand img{height:17.5px;top:1.8px}}@media(min-width:768px){#brand img{height:23.5px;top:2.5px}}
+.kp-glass-sheet{color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.02) 50%,rgb(255 255 255/.05)),rgb(0 0 0/.58);border:.5px solid rgb(255 255 255/.4);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 .5px .5px rgb(255 255 255/.55),0 8px 40px rgb(0 0 0/.22)}
+@media (prefers-reduced-transparency:reduce){.kp-glass-sheet{background:rgb(70 70 76);-webkit-backdrop-filter:none;backdrop-filter:none}}
+#kinsSheet{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:0;outline:0}
+#kinsSheet::backdrop{background:rgb(0 0 0/.25)}
+.kinsTop{position:sticky;top:0;z-index:1;display:flex;justify-content:center;padding:12px 16px 8px;touch-action:none}
+.kinsTop i{width:40px;height:6px;border-radius:9px;background:rgb(255 255 255/.45)}
+.kinsTop button{position:absolute;top:8px;right:12px;width:36px;height:36px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#fff}
+.kinsTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.kinsBody{padding:8px 16px 0}.kinsEnd{position:sticky;bottom:0;padding:16px 16px max(12px,env(safe-area-inset-bottom))}.kinsEnd .b{width:100%}
+.kins{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.kins a{width:calc((100% - 16px)/3);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:18px;color:#fff;text-decoration:none;font:600 14px/18px Arial,"Noto Sans KR",sans-serif}
+.kins a:hover{background:rgb(255 255 255/.1)}.kins a:active{opacity:.6}
+.kins svg{width:60px;height:60px;filter:drop-shadow(0 6px 8px rgb(0 0 0/.22))}
+#kinsDrop{position:fixed;z-index:60;width:360px;padding:12px;border-radius:24px}#kinsDrop svg{width:48px;height:48px}
