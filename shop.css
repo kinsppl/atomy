@@ -37,3 +37,9 @@ form{display:flex;position:sticky;bottom:0;background:#f6f7fa;align-items:center
 .c-cmp tr:last-child td{border-bottom:0}.c-cmp td:first-child{color:#5b6b85;width:26%}
 .c-buy{background:#fff;border-radius:18px;padding:4px 14px 12px;margin:6px 0}.c-buy .primary{text-decoration:none}
 .c-note{display:block;color:#5b6b85;margin:10px 0 4px}
+
+/* The Revival collection: tall photos, faces near the top. The bag button beside the language. */
+.rev{background-position:center,50% 15%}.price{display:block;width:fit-content;margin:-8px 0 18px;color:#fff;font-size:16px;text-decoration:underline;text-decoration-color:#fff8;text-underline-offset:4px}
+.cover.tall{height:34dvh;object-position:50% 20%}a.primary{text-decoration:none}
+.right{display:flex;gap:8px}#bag{position:relative}#bagn{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#0d0d0d;color:#fff;font:600 11px/18px Arial,sans-serif;text-align:center}#bagn[hidden]{display:none}
+@media(max-height:480px){h1{font-size:26px;margin:4px 0 10px}.price{margin:-4px 0 10px}.info{bottom:92px}}

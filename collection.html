@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7">
+<meta name="robots" content="noindex, nofollow">
+<title>Revival collection · Kinshop</title>
+<link rel="icon" href="media/kinsppl-k.png">
+<link rel="stylesheet" href="kinsppl-ds.css">
+<link rel="stylesheet" href="store.css?v=1">
+<link rel="stylesheet" href="kins-switcher.css">
+</head>
+<body class="kp" data-page="store">
+<main class="st-page wide">
+  <header class="st-top">
+    <a class="ks-glass" href="./" aria-label="Back to Kinshop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 class="st-title">Revival collection</h1>
+    <a class="ks-glass" href="bag.html" aria-label="Bag" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="st-badge" data-bag-count hidden>0</span></a>
+  </header>
+  <div class="kp-card" style="display:flex;align-items:center;gap:12px">
+    <img class="st-coin" src="kinscoin.png" alt="" aria-hidden="true">
+    <div style="flex:1;min-width:0"><div id="balance" style="font:600 15px/20px var(--font-sans)">1,250 Kinscoins</div><div class="kp-mut" id="balance-worth">Worth up to $12.50 off at checkout</div></div>
+    <a class="b text compact" href="https://kinship.kinsppl.com/" rel="noopener">Earn more</a>
+  </div>
+  <div class="st-pills" id="filters" role="group" aria-label="Filter items">
+    <button class="lit-pill filter" type="button" data-cat="All" aria-pressed="true">All</button>
+    <button class="lit-pill filter" type="button" data-cat="Clothing" aria-pressed="false">Clothing</button>
+    <button class="lit-pill filter" type="button" data-cat="Jewellery" aria-pressed="false">Jewellery</button>
+    <button class="lit-pill filter" type="button" data-cat="Accessories" aria-pressed="false">Accessories</button>
+  </div>
+  <section class="st-hero">
+    <img src="media/revival/revival-leather-jacket-look.jpg" alt="" class="st-hero-img">
+    <div class="st-hero-text"><span class="glass-pill small" style="align-self:flex-start">Pre-order</span><h2>Made to order</h2><p>Every piece is made only when enough people order it. Save your card today and pay nothing until your item is confirmed.</p><a class="b secondary compact" href="orders.html" style="align-self:flex-start;margin-top:4px">My pre-orders</a></div>
+  </section>
+  <section id="popular-block" aria-labelledby="popular-title" style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="st-h2" id="popular-title">Popular right now</h2>
+    <div class="st-pop" id="popular" role="list"></div>
+  </section>
+  <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 class="st-h2" id="list-title">All items</h2><span class="kp-mut" id="count">12 items</span></div>
+  <div class="st-grid" id="grid"></div>
+</main>
+<script src="products.js"></script><script src="store.js"></script>
+<footer class="kp-mut" style="max-width:480px;margin:0 auto;padding:8px 16px 28px;display:flex;gap:16px;box-sizing:border-box"><span>© 2026 Kinsppl</span><a href="https://kinsppl.com/terms.html">Terms</a><a href="https://kinsppl.com/privacy.html">Privacy</a></footer>
+</body>
+</html>

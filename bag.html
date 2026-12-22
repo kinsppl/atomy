@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7">
+<meta name="robots" content="noindex, nofollow">
+<title>Your bag · Kinshop</title>
+<link rel="icon" href="media/kinsppl-k.png">
+<link rel="stylesheet" href="kinsppl-ds.css">
+<link rel="stylesheet" href="store.css?v=1">
+<link rel="stylesheet" href="kins-switcher.css">
+</head>
+<body class="kp" data-page="bag">
+<main class="st-page has-bar">
+  <header style="display:flex;align-items:center;gap:12px"><a class="ks-glass" href="./" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 class="st-title" style="flex:1">Your bag</h1><a class="b text compact" href="orders.html">My pre-orders</a></header>
+  <div id="empty" class="st-empty" hidden><p class="kp-mut" style="margin:0">Your bag is empty.</p><a class="b primary big" href="collection.html">See the collection</a></div>
+  <div id="full" style="display:flex;flex-direction:column;gap:18px">
+    <div id="lines" style="display:flex;flex-direction:column;gap:12px"></div>
+    <section style="display:flex;flex-direction:column;gap:10px"><h2 class="st-h2">Use Kinscoins</h2>
+      <div class="kp-card" style="display:flex;flex-direction:column;gap:14px">
+        <div class="kp-row" style="gap:12px"><img class="st-coin" style="width:36px;height:36px" src="kinscoin.png" alt="" aria-hidden="true"><div style="flex:1"><div id="coin-balance" style="font:600 15px/20px var(--font-sans)"></div><div class="kp-mut" id="coin-rule"></div></div></div>
+        <div id="coin-opts" style="display:flex;gap:8px;padding-bottom:6px" role="group" aria-label="Kinscoins to use"></div>
+        <div class="kp-mut" id="coins-left"></div>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:10px"><h2 class="st-h2">How you get it</h2>
+      <div style="display:flex;gap:8px;padding-bottom:6px" role="group" aria-label="How you get it"><button class="lit-pill filter" type="button" data-ship="pickup" aria-pressed="true" style="flex:1">Pick up at Revival</button><button class="lit-pill filter" type="button" data-ship="ship" aria-pressed="false" style="flex:1">Ship to me</button></div>
+      <div class="kp-card kp-row" style="gap:12px;font-size:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b id="ship-title"></b><div class="kp-mut" id="ship-sub"></div></div></div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:10px"><h2 class="st-h2">Payment</h2>
+      <div class="kp-card kp-row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><div style="flex:1"><b style="font-size:14px">Save a card. Pay nothing today</b><div class="kp-mut">Each item is charged only when its pre-order window closes and it reaches its minimum. Demo: no card is saved or charged.</div></div></div>
+    </section>
+    <section class="kp-card st-sum" style="display:flex;flex-direction:column;gap:8px">
+      <div class="kp-line"><span>Subtotal</span><span id="s-sub"></span></div>
+      <div class="kp-line"><span>Kinscoins</span><span id="s-coins"></span></div>
+      <div class="kp-line"><span id="s-ship-label">Pickup</span><span id="s-ship"></span></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+      <div class="kp-line"><b>Total (CAD)</b><b id="s-total" style="font-size:18px"></b></div>
+      <span class="kp-mut">Charged item by item, only when each item reaches its minimum.</span>
+    </section>
+    <label style="display:flex;gap:12px;align-items:flex-start;font:400 14px/20px var(--font-sans)"><input type="checkbox" id="agree" style="width:20px;height:20px;margin:0;flex:none;accent-color:#1a1a1a"><span>Save my card and charge it for each item when its pre-order window closes and it reaches its minimum. If it doesn't, I'm not charged. I can cancel anytime before the charge. <a href="pre-order-terms.html">Pre-order terms</a></span></label>
+  </div>
+</main>
+<div class="st-bar" id="bar"><div class="st-bar-in col"><button class="b primary big" id="pay" type="button" style="width:100%">Pay</button><span class="kp-mut" style="text-align:center">Today you pay nothing.</span></div></div>
+<script src="products.js"></script><script src="store.js"></script>
+
+</body>
+</html>
