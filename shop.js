@@ -99,6 +99,5 @@ $('#ask').onclick=()=>{if(focus!==current()){focus=current();log=[]}chat()}
 $('#language').onclick=()=>{en=1-en;log=[];paint()}
 $('#close').onclick=()=>modal.close()
 $('#saved').onclick=library
-$('#brand').onclick=()=>go(0)
 feed.onclick=e=>{if(!e.target.closest('button'))details(current())}
 paint();go(/^#[0-9]$/.test(location.hash)?+location.hash.slice(1):0)
